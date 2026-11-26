@@ -8,6 +8,7 @@ upload, order tracking, a LINE OA simulator, and a baker dashboard with producti
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # static output in dist/ (hash routing, deploy anywhere)
+npm run build:public  # same, with the design editor hidden (for public hosting)
 ```
 
 **Try the flow right away.** Mock orders are seeded on first load.

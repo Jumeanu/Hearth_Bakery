@@ -8,6 +8,7 @@ import { applyDesign, normalize } from './tokens'
  *   (doc `site/design`), so everyone who opens the link sees it. Only the owner
  *   and Editors can write it (rule declared at publish), and only they see the editor.
  * - Anywhere else (local dev, no runtime): saved in this browser's LocalStorage.
+ *   A public static build sets VITE_DESIGN_EDITOR=off so visitors never see the editor.
  */
 const LOCAL = 'hearth:design'
 const DOC = 'site/design'
@@ -32,7 +33,8 @@ export function DesignProvider({ children }) {
   const hasRuntime = typeof window !== 'undefined' && !!window.claude?.use
   const [saved, setSaved] = useState(() => normalize(readLocal()))
   const [draft, setDraft] = useState(null)
-  const [canEdit, setCanEdit] = useState(!hasRuntime)
+  const editorOff = import.meta.env.VITE_DESIGN_EDITOR === 'off'
+  const [canEdit, setCanEdit] = useState(!hasRuntime && !editorOff)
   const [shared, setShared] = useState(false)
   const [open, setOpen] = useState(false)
   const dbRef = useRef(null)
