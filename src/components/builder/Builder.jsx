@@ -102,17 +102,17 @@ function Intro({ product, onStart }) {
   const chain = product.steps.filter((s) => s.kind !== 'quantity').map((s) => L(lang, s))
   return (
     <div className="flex min-h-[60svh] flex-col justify-center px-5 pb-10 pt-16 sm:px-10 lg:min-h-screen lg:px-14 lg:pt-28 xl:px-20">
-      <button onClick={() => go('/bakery')} className="mb-10 inline-flex w-fit items-center gap-2 text-[11px] font-semibold uppercase tracking-label text-cocoa/50 hover:text-cocoa">
+      <button onClick={() => go('/bakery')} className="mb-10 inline-flex w-fit items-center gap-2 text-[14px] font-semibold text-cocoa/50 hover:text-cocoa">
         <ArrowLeft size={14} /> {t('All bakes')}
       </button>
       <p className="eyebrow">{t('Create your own · {thai}', { thai: lang === 'th' ? product.name : product.thai })}</p>
       <h1 className="display mt-5 text-[13vw] sm:text-7xl xl:text-8xl">
         <SplitText key={lang + 'a'} text={t('Let’s build')} />
         <br />
-        <SplitText key={lang + 'b'} text={t('your {name}.', { name: pname(lang, product) })} delay={0.2} className="italic" />
+        <SplitText key={lang + 'b'} text={t('your {name}.', { name: pname(lang, product) })} delay={0.2} className="" />
       </h1>
       <p className="mt-6 max-w-md text-[15px] leading-relaxed text-cocoa/65">{L(lang, product, 'tagline')} {t('Scroll — every step adds something to the bake on the right.')}</p>
-      <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 text-[11px] font-semibold uppercase tracking-[.14em] text-cocoa/55">
+      <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 text-[14px] font-semibold text-cocoa/55">
         {chain.map((c, i) => (
           <span key={c + i} className="flex items-center gap-2">
             <span className="rounded-full border border-line bg-highlight px-3 py-1.5">{c}</span>
@@ -145,7 +145,7 @@ function StepBody({ step, i, total, active, value, onChange, accent, onNext, las
       <div className="mt-9">
         {process ? <ProcessBar active={active} text={L(lang, step, 'process')} /> : <OptionPicker step={step} value={value} onChange={onChange} accent={accent} />}
       </div>
-      <button onClick={onNext} className="mt-10 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-label text-cocoa/60 transition hover:gap-3 hover:text-cocoa">
+      <button onClick={onNext} className="mt-10 inline-flex items-center gap-2 text-[14px] font-semibold text-cocoa/60 transition hover:gap-3 hover:text-cocoa">
         {t(last ? 'See your creation' : 'Next step')} <ArrowDown size={14} />
       </button>
       <span className="sr-only">
@@ -202,10 +202,10 @@ function FinalReveal({ product, sel, price }) {
       <p className="eyebrow">{t('Final reveal')}</p>
       <h2 className="display mt-5 text-[14vw] sm:text-7xl xl:text-8xl">
         {lang === 'th' ? (
-          <span className="italic text-terracotta">{t('Your {name}', { name: pname(lang, product) })}</span>
+          <span className="text-terracotta">{t('Your {name}', { name: pname(lang, product) })}</span>
         ) : (
           <>
-            Your <span className="italic text-terracotta">{product.name}.</span>
+            Your <span className="text-terracotta">{product.name}.</span>
           </>
         )}
       </h2>

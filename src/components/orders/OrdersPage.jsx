@@ -33,7 +33,7 @@ export default function OrdersPage({ id }) {
         <form onSubmit={lookup} className="flex w-full max-w-sm items-center gap-2 rounded-full border border-line bg-highlight py-1.5 pl-4 pr-1.5">
           <Search size={16} className="text-cocoa/40" />
           <input className="flex-1 bg-transparent text-sm outline-none placeholder:text-cocoa/40" placeholder={t('Order no. (e.g. 1003) or phone')} value={q} onChange={(e) => setQ(e.target.value)} />
-          <button className="rounded-full bg-cocoa px-4 py-2 text-[11px] font-semibold uppercase tracking-[.14em] text-highlight">{t('Find')}</button>
+          <button className="rounded-full bg-cocoa px-4 py-2 text-[14px] font-semibold text-highlight">{t('Find')}</button>
         </form>
       </div>
 
@@ -146,7 +146,7 @@ function OrderDetail({ order }) {
         <p className="eyebrow mb-4 text-center">{t('LINE OA · what the customer receives')}</p>
         <LineSimulator messages={msgs} />
         <div className="mx-auto mt-6 max-w-[340px] rounded-3xl border border-dashed border-cocoa/20 p-5 text-center">
-          <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[.14em] text-cocoa/60">
+          <p className="flex items-center justify-center gap-2 text-xs font-semibold text-cocoa/60">
             <ChefHat size={14} /> {t('Demo controls')}
           </p>
           <p className="mt-2 text-xs text-cocoa/50">{t('Act as the baker to move this order forward and watch LINE update.')}</p>

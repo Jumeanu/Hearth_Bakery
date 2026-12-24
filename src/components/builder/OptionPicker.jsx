@@ -46,7 +46,7 @@ export default function OptionPicker({ step, value, onChange, accent }) {
               viewport={{ once: true }}
               transition={{ delay: i * 0.04, duration: 0.5 }}
               whileTap={{ scale: 0.97 }}
-              className={`group relative flex min-w-[164px] snap-start items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors duration-300 sm:min-w-0 ${
+              className={`group relative flex min-w-[196px] snap-start items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors duration-300 sm:min-w-0 ${
                 on ? 'border-cocoa bg-cocoa text-highlight' : 'border-line bg-highlight text-cocoa hover:border-cocoa/40'
               }`}
             >
@@ -129,7 +129,7 @@ function QuantityPicker({ step, value, onChange }) {
             aria-pressed={on}
           >
             <span className="font-serif text-4xl tabular-nums">{o.pieces}</span>
-            <span className={`mt-1 text-[11px] uppercase tracking-[.14em] ${on ? 'text-highlight/60' : 'text-cocoa/50'}`}>{t(o.label).replace(/^\d+\s/, '')}</span>
+            <span className={`mt-1 text-[14px] ${on ? 'text-highlight/60' : 'text-cocoa/50'}`}>{t(o.label).replace(/^\d+\s/, '')}</span>
           </button>
         )
       })}

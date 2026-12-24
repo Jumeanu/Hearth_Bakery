@@ -15,7 +15,7 @@ export default function Lab() {
               {stagesOf(p).map((s) => (
                 <div key={s} className="w-[150px] rounded-2xl border border-line bg-highlight p-1 text-center">
                   <BakeryVisual type={p.type} stage={s} />
-                  <p className="pb-1 text-[10px] uppercase tracking-wider text-cocoa/50">{s}</p>
+                  <p className="pb-1 text-[13px] tracking-wider text-cocoa/50">{s}</p>
                 </div>
               ))}
             </div>

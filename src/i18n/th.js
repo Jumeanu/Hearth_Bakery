@@ -223,12 +223,12 @@ export const TH = {
   Visit: 'เมนู', 'Track an order': 'ติดตามออเดอร์', 'Baker Studio (admin)': 'ห้องคนอบ (แอดมิน)', Prototype: 'ต้นแบบ',
   'All data lives in your browser’s LocalStorage.': 'ข้อมูลทั้งหมดเก็บใน LocalStorage ของเบราว์เซอร์คุณ',
   'Reset demo data': 'รีเซ็ตข้อมูลตัวอย่าง', 'Demo data restored': 'คืนค่าข้อมูลตัวอย่างแล้ว',
-  '© 2026 Hearth Bakehouse · Choose. Create. Bake.': '© 2026 Hearth Bakehouse · เลือก สร้าง อบ',
+  'Photo credits': 'เครดิตภาพถ่าย', 'Background removed and colours adjusted. Licence:': 'ตัดพื้นหลังและปรับสีแล้ว สัญญาอนุญาต:', 'Strawberry cake tied with twine': 'เค้กสตรอว์เบอร์รีผูกเชือก', 'Tied with twine': 'ผูกเชือก',
   'Not on the menu.': 'ไม่มีในเมนู', 'Explore bakery': 'ดูเบเกอรี่ทั้งหมด',
 
   /* ---------- home ---------- */
   'Baked just for you · Homemade pre-order': 'อบเพื่อคุณโดยเฉพาะ · พรีออเดอร์โฮมเมด',
-  'Make it': 'ทำให้เป็น', 'yours.': 'ของคุณ.',
+  'Make it': 'ทำให้เป็น', 'yours.': 'ของคุณ',
   'Build a bakery that tastes like you — one delicious choice at a time.': 'สร้างขนมที่มีรสชาติเป็นตัวคุณ ทีละตัวเลือกที่อร่อย',
   'Build a bakery that tastes like you — one choice at a time.': 'สร้างขนมที่มีรสชาติเป็นตัวคุณ ทีละตัวเลือก',
   'Create your bake': 'เริ่มสร้างขนม',
@@ -248,7 +248,7 @@ export const TH = {
   'Pre-order': 'พรีออเดอร์', 'Design your bake, pick a day and a pickup round.': 'ออกแบบขนม เลือกวันและรอบรับสินค้า',
   'Pay by QR': 'จ่ายผ่าน QR', 'Scan PromptPay and upload your slip.': 'สแกนพร้อมเพย์ แล้วอัปโหลดสลิป',
   'We bake': 'เราอบให้', 'Confirmed orders go straight into tomorrow’s production.': 'ออเดอร์ที่ยืนยันแล้วจะเข้าคิวผลิตของวันถัดไปทันที',
-  'Pickup or delivery': 'รับเองหรือจัดส่ง', 'A LINE message lands when it’s fresh out of the oven.': 'ข้อความ LINE จะเด้งเมื่อขนมออกจากเตาสด ๆ',
+  'Pickup or delivery': 'รับเองหรือจัดส่ง', 'A LINE message lands when it’s fresh out of the oven.': 'ข้อความ LINE จะเด้งเมื่อขนมออกจากเตาสด ๆ',
 
   /* ---------- builder ---------- */
   'All bakes': 'ขนมทั้งหมด', 'Create your own · {thai}': 'สร้างเอง · {thai}',

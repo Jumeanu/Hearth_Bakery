@@ -45,7 +45,7 @@ export default function AdminDashboard({ tab }) {
 
       <div className="no-scrollbar mt-12 flex gap-1 overflow-x-auto border-b border-line">
         {TABS.map((tb) => (
-          <button key={tb.id} onClick={() => go(`/admin/${tb.id}`)} className={`relative shrink-0 px-4 pb-3 text-[11px] font-semibold uppercase tracking-[.16em] transition ${current === tb.id ? 'text-cocoa' : 'text-cocoa/45 hover:text-cocoa'}`}>
+          <button key={tb.id} onClick={() => go(`/admin/${tb.id}`)} className={`relative shrink-0 px-4 pb-3 text-[14px] font-semibold transition ${current === tb.id ? 'text-cocoa' : 'text-cocoa/45 hover:text-cocoa'}`}>
             {t(tb.label)}
             {tb.id === 'orders' && pending > 0 && <span className="ml-2 rounded-full bg-terracotta px-1.5 py-0.5 text-[9px] text-highlight">{pending}</span>}
             {current === tb.id && <motion.span layoutId="admintab" className="absolute inset-x-2 -bottom-px h-[2px] bg-cocoa" />}
@@ -78,7 +78,7 @@ export function StatusPill({ status }) {
   const { lang } = useI18n()
   const s = STATUS_MAP[status]
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[.12em]" style={{ background: s.tone + '22', color: s.tone === '#9BAA91' ? '#5f7058' : s.tone }}>
+    <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-semibold" style={{ background: s.tone + '22', color: s.tone === '#9BAA91' ? '#5f7058' : s.tone }}>
       <span className="h-1.5 w-1.5 rounded-full" style={{ background: s.tone }} />
       {L(lang, s)}
     </span>
@@ -129,7 +129,7 @@ function OrdersTab() {
                     <div className="flex flex-wrap items-center gap-3">
                       <span className="font-serif text-xl text-cocoa">{o.id}</span>
                       <StatusPill status={o.status} />
-                      {o.source === 'web' && <span className="rounded-full bg-cream px-2 py-0.5 text-[10px] uppercase tracking-wider text-cocoa/60">{t('new')}</span>}
+                      {o.source === 'web' && <span className="rounded-full bg-cream px-2 py-0.5 text-[13px] tracking-wider text-cocoa/60">{t('new')}</span>}
                     </div>
                     <p className="mt-1 text-sm text-cocoa/60">
                       {o.customer.name} · {o.customer.phone} · {t(o.fulfillment.method === 'delivery' ? 'Delivery' : 'Pickup')} {prettyDate(o.fulfillment.date, { year: false }, lang)}, {o.fulfillment.slot}
@@ -217,7 +217,7 @@ function MockSlip({ o }) {
       <p className="mt-4">{t('From · {name}', { name: o.customer.name })}</p>
       <p>{t('To · Hearth Bakehouse')}</p>
       <p className="mt-3 text-[10px] text-ink/40">{prettyDate(isoLocal(new Date(o.createdAt)), {}, lang)} · {timeOf(o.createdAt)}</p>
-      <p className="mt-3 text-[10px] uppercase tracking-widest text-ink/30">{t('demo slip')}</p>
+      <p className="mt-3 text-[13px] tracking-widest text-ink/30">{t('demo slip')}</p>
     </div>
   )
 }
@@ -289,7 +289,7 @@ function ProductionTab() {
                   ))}
                 </div>
                 <details className="mt-5 rounded-2xl bg-paper p-4 text-sm">
-                  <summary className="cursor-pointer text-xs font-semibold uppercase tracking-[.14em] text-cocoa/60">{t('Ingredient prep list')}</summary>
+                  <summary className="cursor-pointer text-xs font-semibold text-cocoa/60">{t('Ingredient prep list')}</summary>
                   <ul className="mt-3 space-y-1 text-cocoa/70">
                     {r.prep.map((p) => (
                       <li key={p.step + p.label} className="flex justify-between">
@@ -418,7 +418,7 @@ function LineTab() {
         </p>
         <div className="mt-6 overflow-hidden rounded-3xl border border-line bg-highlight">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-line text-[10px] uppercase tracking-[.14em] text-cocoa/50">
+            <thead className="border-b border-line text-[13px] text-cocoa/50">
               <tr>
                 <th className="px-5 py-3 font-semibold">{t('Time')}</th>
                 <th className="px-5 py-3 font-semibold">{t('Order')}</th>
@@ -432,7 +432,7 @@ function LineTab() {
                   <td className="px-5 py-3 tabular-nums text-cocoa/55">{timeOf(m.at)}</td>
                   <td className="px-5 py-3 font-semibold text-cocoa">{m.orderId}</td>
                   <td className="px-5 py-3">
-                    <span className="rounded-full bg-cream px-2 py-0.5 text-[10px] uppercase tracking-wider text-cocoa/70">{m.kind}</span>
+                    <span className="rounded-full bg-cream px-2 py-0.5 text-[13px] tracking-wider text-cocoa/70">{m.kind}</span>
                   </td>
                   <td className="hidden px-5 py-3 text-cocoa/70 sm:table-cell">
                     {m.emoji} {m.title}
