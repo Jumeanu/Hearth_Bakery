@@ -91,8 +91,8 @@ src/
 ├─ store/store.jsx         ← reducer + per-slice LocalStorage persistence, toasts, cart drawer
 ├─ components/
 │  ├─ layout/              Header (floating sticky, mobile menu) · Footer
-│  ├─ home/                Hero (pinned, parallax) · Floaters (3 depth layers)
-│  │                       CategorySection (offset editorial cards) · CategoryTransition · HowItWorks
+│  ├─ home/                Hero (headline, tied cake, twine)
+│  │                       CategorySection (three shelves joined by twine) · CategoryTransition · HowItWorks
 │  ├─ builder/             Builder (scroll story, IntersectionObserver)
 │  │                       PreviewStage (sticky preview, step counter, fly-in, price)
 │  │                       OptionPicker (single / multi / color / quantity)
@@ -124,24 +124,29 @@ at about 134 KB of gzipped JS in total. GSAP and Lenis were not needed either: F
 
 | Token | Hex | Use |
 |---|---|---|
-| `paper` | `#F8F6F1` | page background |
-| `highlight` | `#FFFDF8` | cards, surfaces |
-| `cream` | `#EDE4D7` | soft fills |
-| `beige` | `#D9C7B5` | rings, dividers |
-| `cocoa` | `#3A2922` | primary text and buttons |
-| `ink` | `#292522` | body text |
-| `terracotta` | `#C97859` | accent (sparingly) |
-| `sage` | `#9BAA91` | success / progress |
+| `paper` | `#F1F2ED` | page background |
+| `highlight` | `#FBFBF8` | cards, surfaces |
+| `cream` | `#E0E3DA` | soft fills |
+| `beige` | `#BFC5B6` | rings, dividers |
+| `cocoa` | `#232B25` | primary text and buttons |
+| `ink` | `#232B25` | body text |
+| `terracotta` | `#9E3F2C` | accent (sparingly) |
+| `sage` | `#5E7A62` | success / progress |
 
-Each bake also has its own accent (`product.accent`): Cake peach, Croissant butter, Cookie cocoa,
-Macaron lavender, Donut pink, Shio Pan sea-salt blue, Whole Wheat wheat-green, Sourdough olive,
-French Bread golden. Accents appear only as soft background discs and the category transition.
+The menu has three grounds, one per shelf: butter `#E6D8B0`, sage `#C5CCBB`, oven green `#2E3A32`.
+A bake's `product.accent` is its shelf's ground, and `--on-<type>` is the text colour that reads on it.
 
-**Type.** *Playfair Display* for display (uppercase, tight leading, italic terracotta for emphasis).
-*Manrope* for UI. *Noto Sans Thai* as the Thai fallback. Labels are 11px uppercase with 0.18em tracking.
+**The twine.** One line of baker's twine (`components/ui/Twine.jsx`) ties the hero cake, passes behind
+each bake and ends at the ordering steps. It sets the reading order, so where it leaves one section
+must match where it enters the next. Keep it clear of text.
 
-**Surfaces.** 28px radius cards, 1px `#E4DACB` hairlines, two shadows only (`soft`, `lift`), a paper
-grain overlay. No neon, no heavy glass, no loud gradients.
+**Type.** *Anton* with *Noto Sans Thai* (condensed, 800) for display. *IBM Plex Sans* and *IBM Plex Sans
+Thai* for everything else. Labels are sentence case.
+
+**Photos.** Real bakes, cut out with a rough paper rim and slightly desaturated so they sit together.
+The builder keeps the SVG bakes, because they must change with every option.
+
+**Surfaces.** 6px corners, hairlines, flat grounds. No gradients.
 
 **Motion rules**
 - Ease `cubic-bezier(.22,1,.36,1)`, 0.6–1.2s, springs with high damping.

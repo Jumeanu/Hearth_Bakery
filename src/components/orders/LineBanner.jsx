@@ -38,7 +38,7 @@ export default function LineBanner() {
           <LineMark size={36} />
           <span className="min-w-0 flex-1">
             <span className="flex justify-between text-[11px] text-ink/50">
-              <span className="font-semibold uppercase tracking-wide">LINE · HEARTH</span>
+              <span className="font-semibold tracking-wide">LINE · HEARTH</span>
               <span>{t('now')}</span>
             </span>
             <span className="mt-0.5 block text-sm font-semibold text-ink">

@@ -4,6 +4,7 @@ import { PRODUCTS } from '../data/products'
 
 export const FONTS = {
   display: [
+    { name: 'Anton', spec: null, fallback: 'Impact, sans-serif' },
     { name: 'Playfair Display', spec: 'ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500', fallback: 'Georgia, serif' },
     { name: 'Cormorant Garamond', spec: 'ital,wght@0,400;0,500;0,600;0,700;1,400;1,500', fallback: 'Georgia, serif' },
     { name: 'Fraunces', spec: 'ital,wght@0,400;0,600;0,700;0,800;1,400', fallback: 'Georgia, serif' },
@@ -12,6 +13,7 @@ export const FONTS = {
     { name: 'Space Grotesk', spec: 'wght@400;500;600;700', fallback: 'system-ui, sans-serif' },
   ],
   displayTh: [
+    { name: 'Noto Sans Thai', spec: 'wdth,wght@62.5..100,100..900' },
     { name: 'Noto Serif Thai', spec: 'wght@500;600;700' },
     { name: 'Trirong', spec: 'ital,wght@0,400;0,600;0,700;1,400' },
     { name: 'Chonburi', spec: null },
@@ -20,6 +22,7 @@ export const FONTS = {
     { name: 'Kanit', spec: 'ital,wght@0,400;0,500;0,600;1,400' },
   ],
   body: [
+    { name: 'IBM Plex Sans', spec: 'wght@400;500;600;700' },
     { name: 'Manrope', spec: 'wght@400;500;600;700' },
     { name: 'Inter', spec: 'wght@400;500;600;700' },
     { name: 'DM Sans', spec: 'wght@400;500;600;700' },
@@ -27,7 +30,7 @@ export const FONTS = {
   ],
   bodyTh: [
     { name: 'Noto Sans Thai', spec: 'wght@400;500;600' },
-    { name: 'IBM Plex Sans Thai', spec: 'wght@400;500;600' },
+    { name: 'IBM Plex Sans Thai', spec: 'wght@400;500;600;700' },
     { name: 'Sarabun', spec: 'ital,wght@0,400;0,500;0,600;1,400' },
     { name: 'Anuphan', spec: 'wght@400;500;600' },
     { name: 'Prompt', spec: 'ital,wght@0,400;0,500;0,600;0,700;1,400' },
@@ -49,16 +52,16 @@ export const COLOR_KEYS = [
 export const DEFAULT_DESIGN = {
   v: 1,
   colors: {
-    paper: '#F8F6F1', highlight: '#FFFDF8', cream: '#EDE4D7', beige: '#D9C7B5', line: '#E4DACB',
-    cocoa: '#3A2922', ink: '#292522', terracotta: '#C97859', sage: '#9BAA91',
+    paper: '#F1F2ED', highlight: '#FBFBF8', cream: '#E0E3DA', beige: '#BFC5B6', line: '#D3D7CB',
+    cocoa: '#232B25', ink: '#232B25', terracotta: '#9E3F2C', sage: '#5E7A62',
   },
   accents: Object.fromEntries(PRODUCTS.map((p) => [p.type, p.accent])),
-  fonts: { display: 'Playfair Display', displayTh: 'Noto Serif Thai', body: 'Manrope', bodyTh: 'Noto Sans Thai' },
-  headingWeight: 600,
+  fonts: { display: 'Anton', displayTh: 'Noto Sans Thai', body: 'IBM Plex Sans', bodyTh: 'IBM Plex Sans Thai' },
+  headingWeight: 800,
   headingUpper: true,
-  radius: 28,
-  buttons: 'pill',
-  grain: true,
+  radius: 6,
+  buttons: 'square',
+  grain: false,
   motion: 'full',
   brand: 'HEARTH',
   copy: {
@@ -68,7 +71,11 @@ export const DEFAULT_DESIGN = {
 }
 
 export const PRESETS = [
-  { id: 'original', label: 'Warm original', colors: DEFAULT_DESIGN.colors },
+  { id: 'twine', label: 'Tied with twine', colors: DEFAULT_DESIGN.colors },
+  {
+    id: 'original', label: 'Warm original',
+    colors: { paper: '#F8F6F1', highlight: '#FFFDF8', cream: '#EDE4D7', beige: '#D9C7B5', line: '#E4DACB', cocoa: '#3A2922', ink: '#292522', terracotta: '#C97859', sage: '#9BAA91' },
+  },
   {
     id: 'matcha', label: 'Matcha morning',
     colors: { paper: '#F5F5EE', highlight: '#FDFDF8', cream: '#E4E8D8', beige: '#C7CFB4', line: '#DCE1CF', cocoa: '#2F3A2A', ink: '#262B23', terracotta: '#7E9A55', sage: '#9BAA91' },
@@ -118,7 +125,10 @@ export function applyDesign(d) {
   const root = document.documentElement
   const s = root.style
   for (const [k, v] of Object.entries(d.colors)) s.setProperty(`--c-${k}`, rgb(v))
-  for (const [k, v] of Object.entries(d.accents)) s.setProperty(`--accent-${k}`, v)
+  for (const [k, v] of Object.entries(d.accents)) {
+    s.setProperty(`--accent-${k}`, v)
+    s.setProperty(`--on-${k}`, luminance(v) > 0.45 ? '#232B25' : '#FBFBF8') // text on that colour
+  }
   const dFall = FONTS.display.find((f) => f.name === d.fonts.display)?.fallback ?? 'Georgia, serif'
   s.setProperty('--font-display', `${fam(d.fonts.display)}, ${fam(d.fonts.displayTh)}, ${dFall}`)
   s.setProperty('--font-body', `${fam(d.fonts.body)}, ${fam(d.fonts.bodyTh)}, system-ui, sans-serif`)
@@ -139,7 +149,7 @@ function luminance(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
-const BASE_LOADED = ['Playfair Display', 'Noto Serif Thai', 'Manrope', 'Noto Sans Thai']
+const BASE_LOADED = ['Anton', 'IBM Plex Sans', 'IBM Plex Sans Thai', 'Noto Sans Thai']
 function loadFonts(fonts) {
   const names = [...new Set(Object.values(fonts))].filter((n) => !BASE_LOADED.includes(n))
   const all = Object.values(FONTS).flat()

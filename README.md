@@ -28,5 +28,7 @@ restores the seed data.
 
 Architecture, design system, data model and user flow are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
+**Photos:** the cut-out bakes in `src/assets/photos` are CC BY 2.0. Sources are in `src/data/photos.js` and the footer lists them, so keep that list if you use the photos.
+
 **Stack:** React 18 · Vite · Tailwind CSS · Framer Motion · Lucide · LocalStorage.
 Products are schema-driven (`src/data/products.js`). To add a bake, add a schema entry and an SVG renderer.

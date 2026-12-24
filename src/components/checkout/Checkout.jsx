@@ -113,7 +113,7 @@ export default function Checkout() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 pb-24 pt-28 md:px-10 md:pt-32">
-      <button onClick={() => window.history.back()} className="mb-8 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-label text-cocoa/50 hover:text-cocoa">
+      <button onClick={() => window.history.back()} className="mb-8 inline-flex items-center gap-2 text-[14px] font-semibold text-cocoa/50 hover:text-cocoa">
         <ArrowLeft size={14} /> {t('Back')}
       </button>
       <h1 className="display text-[14vw] sm:text-7xl">{t('Checkout.')}</h1>
@@ -121,7 +121,7 @@ export default function Checkout() {
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         {/* form */}
-        <div className="space-y-12">
+        <div className="min-w-0 space-y-12">
           <Block n="01" title={t('Your details')}>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label={t('Name')} error={errors.name}>
@@ -145,9 +145,9 @@ export default function Checkout() {
                   const mon = dt.toLocaleDateString(loc, { month: 'short' })
                   return (
                     <button key={d} type="button" onClick={() => set('date')(d)} className={`flex min-w-[68px] flex-col items-center rounded-2xl border px-3 py-3 transition ${on ? 'border-cocoa bg-cocoa text-highlight' : 'border-line bg-highlight hover:border-cocoa/40'}`}>
-                      <span className={`text-[10px] uppercase tracking-[.14em] ${on ? 'text-highlight/60' : 'text-cocoa/50'}`}>{wd}</span>
+                      <span className={`text-[13px] ${on ? 'text-highlight/60' : 'text-cocoa/50'}`}>{wd}</span>
                       <span className="font-serif text-2xl">{day}</span>
-                      <span className={`text-[10px] uppercase ${on ? 'text-highlight/60' : 'text-cocoa/50'}`}>{mon}</span>
+                      <span className={`text-[13px] ${on ? 'text-highlight/60' : 'text-cocoa/50'}`}>{mon}</span>
                     </button>
                   )
                 })}
@@ -201,7 +201,7 @@ export default function Checkout() {
                 <p className="eyebrow">{t('Scan to pay')}</p>
                 <p className="mt-2 font-serif text-4xl text-cocoa">{baht(total)}</p>
                 <p className="mt-1 text-sm text-cocoa/55">Hearth Bakehouse · PromptPay 08x-xxx-0426</p>
-                <p className="mt-1 text-[11px] uppercase tracking-[.14em] text-terracotta/80">{t('Demo QR — not scannable')}</p>
+                <p className="mt-1 text-[14px] text-terracotta/80">{t('Demo QR — not scannable')}</p>
                 <input ref={fileRef} type="file" accept="image/*,.pdf" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
                 {!slip ? (
                   <button type="button" className="btn-ghost mt-5 w-full sm:w-auto" onClick={() => fileRef.current?.click()}>

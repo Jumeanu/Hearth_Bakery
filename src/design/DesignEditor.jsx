@@ -145,10 +145,10 @@ function Panel() {
           {['th', 'en'].map((l) => (
             <div key={l} className="mt-4 rounded-xl border border-line p-3">
               <p className="label">{l === 'th' ? 'ภาษาไทย' : 'English'}</p>
-              <Text label={t('Hero line 1')} value={d.copy[l].heroA} placeholder={l === 'th' ? 'ทำให้เป็น' : 'Make it'} onChange={(v) => set((x) => (x.copy[l].heroA = v))} />
-              <Text label={t('Hero line 2')} value={d.copy[l].heroB} placeholder={l === 'th' ? 'ของคุณ.' : 'yours.'} onChange={(v) => set((x) => (x.copy[l].heroB = v))} />
-              <Text label={t('Hero sentence')} value={d.copy[l].heroSub} placeholder={l === 'th' ? 'สร้างขนมที่มีรสชาติเป็นตัวคุณ…' : 'Build a bakery that tastes like you…'} onChange={(v) => set((x) => (x.copy[l].heroSub = v))} />
-              <Text label={t('Footer line')} value={d.copy[l].tagline} placeholder={l === 'th' ? 'เบเกอรี่เล็ก ๆ ในบ้าน…' : 'A small home bakery…'} onChange={(v) => set((x) => (x.copy[l].tagline = v))} />
+              <Text label={t('Hero line 1')} value={d.copy[l].heroA} placeholder={l === 'th' ? 'มาสร้าง' : 'Make it'} onChange={(v) => set((x) => (x.copy[l].heroA = v))} />
+              <Text label={t('Hero line 2')} value={d.copy[l].heroB} placeholder={l === 'th' ? 'ออเดอร์กัน' : 'yours.'} onChange={(v) => set((x) => (x.copy[l].heroB = v))} />
+              <Text label={t('Hero sentence')} value={d.copy[l].heroSub} placeholder={l === 'th' ? 'เลือกขนมที่ชอบ ปรับได้ตามใจ…' : 'Build a bakery that tastes like you…'} onChange={(v) => set((x) => (x.copy[l].heroSub = v))} />
+              <Text label={t('Footer line')} value={d.copy[l].tagline} placeholder={l === 'th' ? 'ร้านขนมเล็ก ๆ ทำกันที่บ้าน…' : 'A small home bakery…'} onChange={(v) => set((x) => (x.copy[l].tagline = v))} />
             </div>
           ))}
           <p className="mt-2 text-[11px] text-cocoa/50">{t('Leave a field empty to use the original wording.')}</p>

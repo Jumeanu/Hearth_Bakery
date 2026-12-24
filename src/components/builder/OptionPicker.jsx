@@ -7,7 +7,7 @@ import { useI18n, L } from '../../i18n'
  * Renders any step kind from the schema. No product-specific logic lives here.
  * single · multi · color · quantity
  */
-export default function OptionPicker({ step, value, onChange, accent }) {
+export default function OptionPicker({ step, value, onChange }) {
   if (step.kind === 'color') return <ColorPicker step={step} value={value} onChange={onChange} />
   if (step.kind === 'quantity') return <QuantityPicker step={step} value={value} onChange={onChange} />
   if (step.kind === 'message') return <MessagePicker step={step} value={value} onChange={onChange} />
@@ -46,14 +46,14 @@ export default function OptionPicker({ step, value, onChange, accent }) {
               viewport={{ once: true }}
               transition={{ delay: i * 0.04, duration: 0.5 }}
               whileTap={{ scale: 0.97 }}
-              className={`group relative flex min-w-[164px] snap-start items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors duration-300 sm:min-w-0 ${
+              className={`group relative flex min-w-[196px] snap-start items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors duration-300 sm:min-w-0 ${
                 on ? 'border-cocoa bg-cocoa text-highlight' : 'border-line bg-highlight text-cocoa hover:border-cocoa/40'
               }`}
             >
-              <Swatch o={o} on={on} accent={accent} />
+              <Swatch o={o} on={on} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[14px] font-semibold">{L(lang, o)}</span>
-                <span className={`block truncate text-xs ${on ? 'text-highlight/60' : 'text-cocoa/50'}`}>{o.note ? L(lang, o, 'note') : o.price ? `+฿${o.price}` : t('Included')}</span>
+                <span className="block text-[14px] leading-snug font-semibold">{L(lang, o)}</span>
+                <span className={`block text-xs leading-snug ${on ? 'text-highlight/60' : 'text-cocoa/50'}`}>{o.note ? L(lang, o, 'note') : o.price ? `+฿${o.price}` : t('Included')}</span>
               </span>
               {o.note && o.price > 0 && <span className={`text-xs tabular-nums ${on ? 'text-highlight/70' : 'text-cocoa/50'}`}>+฿{o.price}</span>}
               <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition ${on ? 'border-highlight bg-highlight text-cocoa' : 'border-cocoa/20 text-transparent'}`}>
@@ -71,7 +71,7 @@ export default function OptionPicker({ step, value, onChange, accent }) {
   )
 }
 
-function Swatch({ o, on, accent }) {
+function Swatch({ o, on }) {
   if (o.bit)
     return (
       <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${on ? 'bg-highlight/15' : 'bg-paper'}`}>
@@ -80,11 +80,7 @@ function Swatch({ o, on, accent }) {
     )
   if (o.swatch)
     return <span className="h-10 w-10 shrink-0 rounded-full border border-black/5 shadow-inner" style={{ background: `radial-gradient(circle at 35% 30%, #ffffff66, transparent 55%), ${o.swatch}` }} />
-  return (
-    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-serif text-sm ${on ? 'bg-highlight/15' : 'bg-paper'}`} style={{ color: on ? undefined : accent }}>
-      {o.label.slice(0, 1)}
-    </span>
-  )
+  return null
 }
 
 function ColorPicker({ step, value, onChange }) {
@@ -129,7 +125,7 @@ function QuantityPicker({ step, value, onChange }) {
             aria-pressed={on}
           >
             <span className="font-serif text-4xl tabular-nums">{o.pieces}</span>
-            <span className={`mt-1 text-[11px] uppercase tracking-[.14em] ${on ? 'text-highlight/60' : 'text-cocoa/50'}`}>{t(o.label).replace(/^\d+\s/, '')}</span>
+            <span className={`mt-1 text-[14px] ${on ? 'text-highlight/60' : 'text-cocoa/50'}`}>{t(o.label).replace(/^\d+\s/, '')}</span>
           </button>
         )
       })}

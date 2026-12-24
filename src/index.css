@@ -5,21 +5,21 @@
 /* ---------- Design tokens ---------- */
 :root {
   /* defaults — overwritten at runtime by the design editor (src/design) */
-  --c-paper: 248 246 241;
-  --c-highlight: 255 253 248;
-  --c-cream: 237 228 215;
-  --c-beige: 217 199 181;
-  --c-cocoa: 58 41 34;
-  --c-ink: 41 37 34;
-  --c-terracotta: 201 120 89;
-  --c-sage: 155 170 145;
-  --c-line: 228 218 203;
-  --font-display: 'Playfair Display', 'Noto Serif Thai', Georgia, serif;
-  --font-body: Manrope, 'Noto Sans Thai', system-ui, sans-serif;
-  --heading-weight: 600;
+  --c-paper: 241 242 237;
+  --c-highlight: 251 251 248;
+  --c-cream: 224 227 218;
+  --c-beige: 191 197 182;
+  --c-cocoa: 35 43 37;
+  --c-ink: 35 43 37;
+  --c-terracotta: 158 63 44;
+  --c-sage: 94 122 98;
+  --c-line: 211 215 203;
+  --font-display: Anton, 'Noto Sans Thai', Impact, sans-serif;
+  --font-body: 'IBM Plex Sans', 'IBM Plex Sans Thai', system-ui, sans-serif;
+  --heading-weight: 800;
   --heading-case: uppercase;
-  --radius: 28px;
-  --btn-radius: 9999px;
+  --radius: 6px;
+  --btn-radius: 4px;
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 
@@ -42,23 +42,34 @@ html[data-grain='off'] body::before { display: none; }
 ::selection { background: rgb(var(--c-terracotta) / .25); color: rgb(var(--c-cocoa)); }
 
 @layer components {
-  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-label text-cocoa/60; }
-  .display { @apply font-serif leading-[.92] tracking-[-.02em] text-cocoa; font-weight: var(--heading-weight); text-transform: var(--heading-case); }
+  .eyebrow { @apply text-[14px] font-semibold text-cocoa/70; }
+  .display { @apply font-serif leading-[1] text-cocoa; font-weight: var(--heading-weight); text-transform: var(--heading-case); }
   .btn {
     border-radius: var(--btn-radius);
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[.16em] transition-all duration-300 select-none;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[15px] font-semibold transition-all duration-300 select-none;
     transition-timing-function: var(--ease);
   }
   .btn:active { transform: scale(.97); }
-  .btn-primary { @apply btn bg-cocoa text-highlight hover:bg-ink hover:shadow-lift hover:-translate-y-0.5; }
+  .btn-primary { @apply btn bg-cocoa text-highlight hover:bg-ink; }
   .btn-ghost { @apply btn border border-cocoa/25 text-cocoa hover:border-cocoa hover:bg-highlight; }
-  .btn-accent { @apply btn bg-terracotta text-highlight hover:brightness-105 hover:shadow-lift hover:-translate-y-0.5; }
+  .btn-accent { @apply btn bg-terracotta text-highlight hover:brightness-105; }
   .btn:disabled { @apply opacity-40 pointer-events-none; }
   .card { @apply rounded-card border border-line bg-highlight; }
   .input {
-    @apply w-full rounded-2xl border border-line bg-highlight px-4 py-3.5 text-[15px] text-ink outline-none transition placeholder:text-cocoa/35 focus:border-cocoa/50 focus:ring-4 focus:ring-cocoa/5;
+    @apply w-full rounded-card border border-beige bg-highlight px-4 py-3.5 text-[15px] text-ink outline-none transition placeholder:text-cocoa/35 focus:border-cocoa/50 focus:ring-4 focus:ring-cocoa/5;
   }
-  .label { @apply mb-2 block text-[11px] font-semibold uppercase tracking-[.16em] text-cocoa/60; }
+  .label { @apply mb-2 block text-[14px] font-semibold text-cocoa/75; }
+  /* Condensed cut of the Thai display face, to match Anton's narrow Latin. */
+  .display, .font-serif, .poster-type { font-stretch: 75%; font-synthesis: none; }
+  .font-serif { font-weight: 700; }
+  .poster-type { font-family: var(--font-display); font-weight: 800; line-height: 1; text-transform: var(--heading-case); }
+  .bake:focus-visible { outline: 3px solid currentColor; outline-offset: 8px; }
+  .twine path { fill: none; stroke: #F7F4E9; stroke-width: 5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .twine .twist { stroke: rgb(var(--c-terracotta)); stroke-dasharray: 5 9; stroke-linecap: butt; }
+  .twine { filter: drop-shadow(0 2px 1.5px rgb(35 43 37 / .35)); overflow: visible; }
+  .cutout { filter: saturate(.8) drop-shadow(0 8px 12px rgb(35 43 37 / .24)); }
+  /* Drawn bakes get the same paper rim as the photos. */
+  .diecut { filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 8px 10px rgb(0 0 0 / .25)); }
   .hairline { @apply border-line; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { scrollbar-width: none; }
@@ -86,11 +97,9 @@ html[data-grain='off'] body::before { display: none; }
 .drift { animation: drift var(--d, 14s) ease-in-out infinite; }
 
 /* ---------- Thai typography ---------- */
-:lang(th) .display { line-height: 1.12; letter-spacing: 0; }
-:lang(th) .eyebrow, :lang(th) .btn, :lang(th) .label { letter-spacing: .04em; }
+:lang(th) .display { line-height: 1.2; }
+:lang(th) .poster-type { line-height: 1.24; }
 :lang(th) body { line-height: 1.6; }
-:lang(th) [class*="tracking-"] { letter-spacing: .02em !important; }
-:lang(th) .eyebrow { font-size: 12px; }
 
 /* design editor: "calm" motion mirrors prefers-reduced-motion */
 html.calm, html.calm * { scroll-behavior: auto; }
