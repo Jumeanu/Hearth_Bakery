@@ -4,18 +4,23 @@ import { useI18n } from '../../i18n'
 import { useDesign } from '../../design'
 import Twine from '../ui/Twine'
 
+/** Letters that take up width (Thai vowels and tone marks above or below do not). */
+const widthOf = (s) => s.replace(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g, '').length
+
 /** Reading path: headline, then the cake it runs into, then the twine back to the button and down the page. */
 export default function Hero({ onCreate }) {
   const { t, lang } = useI18n()
   const c = useDesign().design.copy[lang]
+  const lines = [c.heroA || t('Make it'), c.heroB || t('yours.')]
+  const len = Math.max(...lines.map(widthOf))
   return (
     <section className="relative isolate flex min-h-[640px] flex-col overflow-hidden pt-14 md:h-[100svh]" style={{ background: 'var(--accent-cake)', color: 'var(--on-cake)' }}>
       <Twine className="-z-10 hidden md:block" d="M 62 62 C 50 76, 44 70, 36 79 S 34 97, 42 94 S 50 92, 50 100" />
       <Twine className="-z-10 md:hidden" d="M 30 62 C 2 66, -4 74, 14 77 S 90 74, 94 84 S 97 94, 97 100" />
 
-      <h1 className="poster-type relative -z-10 px-5 pt-6 text-[25vw] md:px-[5vw] md:pt-[7svh] md:text-[min(14.2vw,27svh)]">
-        <span className="block">{c.heroA || t('Make it')}</span>
-        <span className="block">{c.heroB || t('yours.')}</span>
+      <h1 className="poster-type relative -z-10 px-5 pt-6 text-[length:var(--size)] md:px-[5vw] md:pt-[7svh] md:text-[length:var(--size-md)]" style={{ '--size': `${Math.min(25, 155 / len)}vw`, '--size-md': `min(${Math.min(14.2, 84 / len)}vw, 27svh)` }}>
+        <span className="block">{lines[0]}</span>
+        <span className="block">{lines[1]}</span>
       </h1>
 
       <motion.div
@@ -30,7 +35,7 @@ export default function Hero({ onCreate }) {
       </motion.div>
 
       <div className="relative px-5 pb-10 pt-8 md:mt-[3svh] md:max-w-[34vw] md:px-[5vw] md:py-0">
-        <p className="max-w-[300px] text-[17px] font-medium leading-snug">{c.heroSub || t('Build a bakery that tastes like you — one choice at a time.')}</p>
+        <p className="max-w-[340px] text-balance text-[17px] font-medium leading-snug">{c.heroSub || t('Build a bakery that tastes like you — one choice at a time.')}</p>
         <button className="btn-accent mt-5 w-full whitespace-nowrap md:w-auto" onClick={onCreate}>
           {t('Create your bake')}
         </button>

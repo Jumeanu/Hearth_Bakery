@@ -7,7 +7,7 @@ import { useI18n, L } from '../../i18n'
  * Renders any step kind from the schema. No product-specific logic lives here.
  * single · multi · color · quantity
  */
-export default function OptionPicker({ step, value, onChange, accent }) {
+export default function OptionPicker({ step, value, onChange }) {
   if (step.kind === 'color') return <ColorPicker step={step} value={value} onChange={onChange} />
   if (step.kind === 'quantity') return <QuantityPicker step={step} value={value} onChange={onChange} />
   if (step.kind === 'message') return <MessagePicker step={step} value={value} onChange={onChange} />
@@ -50,10 +50,10 @@ export default function OptionPicker({ step, value, onChange, accent }) {
                 on ? 'border-cocoa bg-cocoa text-highlight' : 'border-line bg-highlight text-cocoa hover:border-cocoa/40'
               }`}
             >
-              <Swatch o={o} on={on} accent={accent} />
+              <Swatch o={o} on={on} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[14px] font-semibold">{L(lang, o)}</span>
-                <span className={`block truncate text-xs ${on ? 'text-highlight/60' : 'text-cocoa/50'}`}>{o.note ? L(lang, o, 'note') : o.price ? `+฿${o.price}` : t('Included')}</span>
+                <span className="block text-[14px] leading-snug font-semibold">{L(lang, o)}</span>
+                <span className={`block text-xs leading-snug ${on ? 'text-highlight/60' : 'text-cocoa/50'}`}>{o.note ? L(lang, o, 'note') : o.price ? `+฿${o.price}` : t('Included')}</span>
               </span>
               {o.note && o.price > 0 && <span className={`text-xs tabular-nums ${on ? 'text-highlight/70' : 'text-cocoa/50'}`}>+฿{o.price}</span>}
               <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition ${on ? 'border-highlight bg-highlight text-cocoa' : 'border-cocoa/20 text-transparent'}`}>
@@ -71,7 +71,7 @@ export default function OptionPicker({ step, value, onChange, accent }) {
   )
 }
 
-function Swatch({ o, on, accent }) {
+function Swatch({ o, on }) {
   if (o.bit)
     return (
       <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${on ? 'bg-highlight/15' : 'bg-paper'}`}>
@@ -80,11 +80,7 @@ function Swatch({ o, on, accent }) {
     )
   if (o.swatch)
     return <span className="h-10 w-10 shrink-0 rounded-full border border-black/5 shadow-inner" style={{ background: `radial-gradient(circle at 35% 30%, #ffffff66, transparent 55%), ${o.swatch}` }} />
-  return (
-    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-serif text-sm ${on ? 'bg-highlight/15' : 'bg-paper'}`} style={{ color: on ? undefined : accent }}>
-      {o.label.slice(0, 1)}
-    </span>
-  )
+  return null
 }
 
 function ColorPicker({ step, value, onChange }) {

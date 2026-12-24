@@ -10,7 +10,7 @@ export const STATUSES = [
   { id: 'preparing', label: 'Preparing', th: 'กำลังเตรียม', tone: '#B9A06A' },
   { id: 'baking', label: 'Baking', th: 'กำลังอบ', tone: '#D3A35A' },
   { id: 'ready', label: 'Ready', th: 'พร้อมรับ', tone: '#6F8F6A' },
-  { id: 'completed', label: 'Completed', th: 'เสร็จสิ้น', tone: '#8C7D72' },
+  { id: 'completed', label: 'Completed', th: 'รับแล้ว', tone: '#8C7D72' },
 ]
 export const STATUS_MAP = Object.fromEntries(STATUSES.map((s) => [s.id, s]))
 export const nextStatus = (id) => STATUSES[STATUSES.findIndex((s) => s.id === id) + 1]?.id ?? null

@@ -76,7 +76,7 @@ export default function Builder({ type }) {
               {s.kind === 'final' ? (
                 <FinalReveal product={product} sel={sel} price={price} />
               ) : (
-                <StepBody step={s} i={i} total={steps} active={active === i} value={sel[s.id]} onChange={choose(s)} accent={`var(--accent-${product.type})`} onNext={() => scrollTo(i + 1)} last={i === steps - 1} />
+                <StepBody step={s} i={i} total={steps} active={active === i} value={sel[s.id]} onChange={choose(s)} onNext={() => scrollTo(i + 1)} last={i === steps - 1} />
               )}
             </section>
           ))}
@@ -127,7 +127,7 @@ function Intro({ product, onStart }) {
   )
 }
 
-function StepBody({ step, i, total, active, value, onChange, accent, onNext, last }) {
+function StepBody({ step, i, total, active, value, onChange, onNext, last }) {
   const process = step.kind === 'process'
   const { t, lang } = useI18n()
   return (
@@ -143,7 +143,7 @@ function StepBody({ step, i, total, active, value, onChange, accent, onNext, las
       </h2>
       <p className="mt-5 max-w-md text-[15px] leading-relaxed text-cocoa/65">{L(lang, step, 'subtitle')}</p>
       <div className="mt-9">
-        {process ? <ProcessBar active={active} text={L(lang, step, 'process')} /> : <OptionPicker step={step} value={value} onChange={onChange} accent={accent} />}
+        {process ? <ProcessBar active={active} text={L(lang, step, 'process')} /> : <OptionPicker step={step} value={value} onChange={onChange} />}
       </div>
       <button onClick={onNext} className="mt-10 inline-flex items-center gap-2 text-[14px] font-semibold text-cocoa/60 transition hover:gap-3 hover:text-cocoa">
         {t(last ? 'See your creation' : 'Next step')} <ArrowDown size={14} />
